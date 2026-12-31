@@ -1,0 +1,6 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}CAL Clinical Charting{% endblock %}</title><link rel="stylesheet" href="{% static 'chart/style.css' %}"><script defer src="{% static 'chart/app.js' %}"></script></head><body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar"><a href="{% url 'home' %}" class="brand"><span class="brandmark">+</span><span>CAL <strong>Clinical Charting</strong></span></a><div class="topright"><span class="simulation">SIMULATION · FICTIONAL RECORDS</span>{% if is_teacher %}<span class="top-user">{{ request.user.username }}<small>Instructor</small></span>{% elif learner %}<span class="top-user">{{ learner.name }}<small>{{ learner.cohort.name }}</small></span>{% endif %}{% if is_teacher or learner %}<form action="{% url 'signout' %}" method="post">{% csrf_token %}<button class="button top-button">Sign out</button></form>{% endif %}</div></header>
+{% if messages %}<div class="messages" role="status">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block layout %}{% endblock %}
+<footer>CAL Clinical Charting &nbsp;·&nbsp; Educational simulation only &nbsp;·&nbsp; Pilot 0.1.0</footer></body></html>
