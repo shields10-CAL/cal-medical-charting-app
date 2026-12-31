@@ -5,6 +5,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && groupadd --gid 10001 chart && useradd --uid 10001 --gid chart --no-create-home chart
 COPY --chown=chart:chart . .
+# collectstatic runs as the non-root chart user at startup.
+RUN install -d -o chart -g chart -m 0755 /app/staticfiles
 USER chart
 EXPOSE 8000
 CMD ["sh","-c","python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 4 --timeout 120 --access-logfile -"]
